@@ -31,7 +31,19 @@ using std::max;
 
 Ay_Emu::Ay_Emu()
 {
-	beeper_output = 0;
+	memset(&file, 0, sizeof(file_t));
+	memset(&mem, 0, sizeof(mem));
+
+	play_period = 0;
+	next_play = 0;
+	beeper_output = NULL;
+	beeper_delta = 0;
+	last_beeper = 0;
+	apu_addr = 0;
+	cpc_latch = 0;
+	spectrum_mode = false;
+	cpc_mode = false;
+
 	set_type( gme_ay_type );
 
 	static const char* const names [osc_count] = {
@@ -281,7 +293,7 @@ blargg_err_t Ay_Emu::start_track_( int track )
 
 // Emulation
 
-void Ay_Emu::cpu_out_misc( cpu_time_t time, unsigned addr, int data )
+void Ay_Emu::cpu_out_misc( cpu_time_t time, uint16_t addr, int data )
 {
 	if ( !cpc_mode )
 	{
@@ -334,7 +346,7 @@ enable_cpc:
 	}
 }
 
-void ay_cpu_out( Ay_Cpu* cpu, cpu_time_t time, unsigned addr, int data )
+void ay_cpu_out( Ay_Cpu* cpu, cpu_time_t time, uint16_t addr, int data )
 {
 	Ay_Emu& emu = STATIC_CAST(Ay_Emu&,*cpu);
 

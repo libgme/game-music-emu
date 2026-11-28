@@ -17,7 +17,7 @@ public:
 
 	// Write to register at specified time
 	static const unsigned int reg_count = 16;
-	void write( blip_time_t time, int addr, int data );
+	void write(blip_time_t time, uint16_t addr, int data );
 
 	// Run sound to specified time, end current time frame, then start a new
 	// time frame at time 0. Time frames have no effect on emulation and each
@@ -65,7 +65,7 @@ private:
 	} env;
 
 	void run_until( blip_time_t );
-	void write_data_( int addr, int data );
+	void write_data_(uint16_t addr, int data );
 public:
 	static const int amp_range = 255;
 	Blip_Synth<blip_good_quality,1> synth_;
@@ -75,7 +75,7 @@ inline void Ay_Apu::volume( double v ) { synth_.volume( 0.7 / osc_count / amp_ra
 
 inline void Ay_Apu::treble_eq( blip_eq_t const& eq ) { synth_.treble_eq( eq ); }
 
-inline void Ay_Apu::write( blip_time_t time, int addr, int data )
+inline void Ay_Apu::write( blip_time_t time, uint16_t addr, int data )
 {
 	run_until( time );
 	write_data_( addr, data );

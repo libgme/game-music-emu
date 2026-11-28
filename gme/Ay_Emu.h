@@ -51,7 +51,7 @@ private:
 	Blip_Buffer* beeper_output;
 	int beeper_delta;
 	int last_beeper;
-	int apu_addr;
+	uint16_t apu_addr;
 	int cpc_latch;
 	bool spectrum_mode;
 	bool cpc_mode;
@@ -62,8 +62,8 @@ private:
 		byte ram [0x10000 + 0x100];
 	} mem;
 	Ay_Apu apu;
-	friend void ay_cpu_out( Ay_Cpu*, cpu_time_t, unsigned addr, int data );
-	void cpu_out_misc( cpu_time_t, unsigned addr, int data );
+	friend void ay_cpu_out( Ay_Cpu*, cpu_time_t, uint16_t addr, int data );
+	void cpu_out_misc(cpu_time_t, uint16_t addr, int data );
 };
 
 #endif

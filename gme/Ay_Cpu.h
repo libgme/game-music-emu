@@ -9,7 +9,7 @@
 typedef int32_t cpu_time_t;
 
 // must be defined by caller
-void ay_cpu_out( class Ay_Cpu*, cpu_time_t, unsigned addr, int data );
+void ay_cpu_out(class Ay_Cpu*, cpu_time_t, uint16_t addr, int data );
 int ay_cpu_in( class Ay_Cpu*, unsigned addr );
 
 class Ay_Cpu {

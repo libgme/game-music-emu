@@ -1,5 +1,6 @@
 // Game_Music_Emu https://bitbucket.org/mpyne/game-music-emu/
 
+#include <string.h>
 #include "Ay_Apu.h"
 
 /* Copyright (C) 2006 Shay Green. This module is free software; you
@@ -69,6 +70,12 @@ static byte const modes [8] =
 
 Ay_Apu::Ay_Apu()
 {
+	memset(&oscs, 0, sizeof(osc_t));
+	last_time = 0;
+	memset(&regs, 0, sizeof(regs));
+	memset(&noise, 0, sizeof(noise));
+	memset(&env, 0, sizeof(env));
+
 	// build full table of the upper 8 envelope waveforms
 	for ( int m = 8; m--; )
 	{
@@ -117,14 +124,17 @@ void Ay_Apu::reset()
 	write_data_( 13, 0 );
 }
 
-void Ay_Apu::write_data_( int addr, int data )
+void Ay_Apu::write_data_( uint16_t addr, int data )
 {
-	assert( (unsigned) addr < reg_count );
+	assert( addr < reg_count );
 
-	if ( (unsigned) addr >= 14 )
+	if ( addr >= reg_count )
+		return; // Reject out of range writes
+
+	if ( addr >= 14 )
 	{
 		#ifdef debug_printf
-			debug_printf( "Wrote to I/O port %02X\n", (int) addr );
+			debug_printf( "Wrote to I/O port %02X\n", (unsigned) addr );
 		#endif
 	}
 
@@ -140,7 +150,7 @@ void Ay_Apu::write_data_( int addr, int data )
 	regs [addr] = data;
 
 	// handle period changes accurately
-	int i = addr >> 1;
+	uint16_t i = addr >> 1;
 	if ( i < osc_count )
 	{
 		blip_time_t period = (regs [i * 2 + 1] & 0x0F) * (0x100L * period_factor) +
