@@ -196,27 +196,31 @@ blargg_err_t Nsf_Emu::init_sound()
 #endif
 
 	apu_names.resize( count_total );
+	apu_types.resize( count_total );
 
 	int count = 0;
+	int wave_type_off = 0;
 
-	{
-		apu_names[count + 0] = "Square 1";
-		apu_names[count + 1] = "Square 2";
-		apu_names[count + 2] = "Triangle";
-		apu_names[count + 3] = "Noise";
-		apu_names[count + 4] = "DMC";
-		apu_names[count + 5] = "FM";
-		count += Nes_Apu::osc_count;
-	}
+	apu_names[count + 2] = "Triangle";
+	apu_types[count + 2] = wave_type | wave_type_off++;
 
-	static int const types [] = {
-		wave_type  | 1, wave_type  | 2, wave_type | 0,
-		noise_type | 0, mixed_type | 1,
-		wave_type  | 3, wave_type  | 4, wave_type | 5,
-		wave_type  | 6, wave_type  | 7, wave_type | 8, wave_type | 9,
-		wave_type  |10, wave_type  |11, wave_type |12, wave_type |13
-	};
-	set_voice_types( types ); // common to all sound chip configurations
+	apu_names[count + 0] = "Square 1";
+	apu_types[count + 0] = wave_type | wave_type_off++;
+
+	apu_names[count + 1] = "Square 2";
+	apu_types[count + 1] = wave_type | wave_type_off++;
+
+	apu_names[count + 3] = "Noise";
+	apu_types[count + 3] = noise_type | 0;
+
+	apu_names[count + 4] = "DMC";
+	apu_types[count + 4] = mixed_type | 1;
+
+	apu_names[count + 5] = "FM";
+	apu_types[count + 5] = wave_type | wave_type_off++;
+
+	count += Nes_Apu::osc_count;
+
 
 	double adjusted_gain = gain();
 
@@ -234,8 +238,13 @@ blargg_err_t Nsf_Emu::init_sound()
 			adjusted_gain *= 0.75;
 
 			apu_names[count + 0] = "Saw Wave";
+			apu_types[count + 0] = wave_type | wave_type_off++;
+
 			apu_names[count + 1] = "Square 3";
+			apu_types[count + 1] = wave_type | wave_type_off++;
+
 			apu_names[count + 2] = "Square 4";
+			apu_types[count + 2] = wave_type | wave_type_off++;
 
 			count += Nes_Vrc6_Apu::osc_count;
 		}
@@ -247,13 +256,28 @@ blargg_err_t Nsf_Emu::init_sound()
 			adjusted_gain *= 0.75;
 
 			apu_names[count + 0] = "Wave 1";
+			apu_types[count + 0] = wave_type | wave_type_off++;
+
 			apu_names[count + 1] = "Wave 2";
+			apu_types[count + 1] = wave_type | wave_type_off++;
+
 			apu_names[count + 2] = "Wave 3";
+			apu_types[count + 2] = wave_type | wave_type_off++;
+
 			apu_names[count + 3] = "Wave 4";
+			apu_types[count + 3] = wave_type | wave_type_off++;
+
 			apu_names[count + 4] = "Wave 5";
+			apu_types[count + 4] = wave_type | wave_type_off++;
+
 			apu_names[count + 5] = "Wave 6";
+			apu_types[count + 5] = wave_type | wave_type_off++;
+
 			apu_names[count + 6] = "Wave 7";
+			apu_types[count + 6] = wave_type | wave_type_off++;
+
 			apu_names[count + 7] = "Wave 8";
+			apu_types[count + 7] = wave_type | wave_type_off++;
 
 			count += Nes_Namco_Apu::osc_count;
 		}
@@ -265,8 +289,13 @@ blargg_err_t Nsf_Emu::init_sound()
 			adjusted_gain *= 0.75;
 
 			apu_names[count + 0] = "Square 3";
+			apu_types[count + 0] = wave_type | wave_type_off++;
+
 			apu_names[count + 1] = "Square 4";
+			apu_types[count + 1] = wave_type | wave_type_off++;
+
 			apu_names[count + 2] = "Square 5";
+			apu_types[count + 2] = wave_type | wave_type_off++;
 
 			count += Nes_Fme7_Apu::osc_count;
 		}
@@ -278,6 +307,7 @@ blargg_err_t Nsf_Emu::init_sound()
 			adjusted_gain *= 0.75;
 
 			apu_names[count + 0] = "Wave";
+			apu_types[count + 0] = wave_type | wave_type_off++;
 
 			count += Nes_Fds_Apu::osc_count;
 		}
@@ -289,8 +319,13 @@ blargg_err_t Nsf_Emu::init_sound()
 			adjusted_gain *= 0.75;
 
 			apu_names[count + 0] = "Square 3";
+			apu_types[count + 0] = wave_type | wave_type_off++;
+
 			apu_names[count + 1] = "Square 4";
+			apu_types[count + 1] = wave_type | wave_type_off++;
+
 			apu_names[count + 2] = "PCM";
+			apu_types[count + 2] = wave_type | wave_type_off++;
 
 			count += Nes_Mmc5_Apu::osc_count;
 		}
@@ -303,11 +338,22 @@ blargg_err_t Nsf_Emu::init_sound()
 			adjusted_gain *= 0.75;
 
 			apu_names[count + 0] = "FM 1";
+			apu_types[count + 0] = wave_type | wave_type_off++;
+
 			apu_names[count + 1] = "FM 2";
+			apu_types[count + 1] = wave_type | wave_type_off++;
+
 			apu_names[count + 2] = "FM 3";
+			apu_types[count + 2] = wave_type | wave_type_off++;
+
 			apu_names[count + 3] = "FM 4";
+			apu_types[count + 3] = wave_type | wave_type_off++;
+
 			apu_names[count + 4] = "FM 5";
+			apu_types[count + 4] = wave_type | wave_type_off++;
+
 			apu_names[count + 5] = "FM 6";
+			apu_types[count + 5] = wave_type | wave_type_off++;
 
 			count += Nes_Vrc7_Apu::osc_count;
 		}
@@ -323,6 +369,7 @@ blargg_err_t Nsf_Emu::init_sound()
 
 	set_voice_count( count );
 	set_voice_names( &apu_names[0] );
+	set_voice_types( &apu_types[0] );
 
 	apu.volume( adjusted_gain );
 

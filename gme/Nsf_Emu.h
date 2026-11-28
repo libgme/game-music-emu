@@ -99,6 +99,7 @@ private:
 	class Nes_Vrc7_Apu*  vrc7;
 	Nes_Apu apu;
 	blargg_vector<const char*> apu_names;
+	blargg_vector<int>         apu_types;
 	static int pcm_read( void*, nes_addr_t );
 	blargg_err_t init_sound();
 
