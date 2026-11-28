@@ -99,11 +99,11 @@ bool Hes_Cpu::run( hes_time_t end_time )
 	int32_t s_time = s.time;
 
 	// registers
-	uint_fast16_t pc = r.pc;
+	uint16_t pc = r.pc;
 	uint_fast8_t a = r.a;
 	uint_fast8_t x = r.x;
 	uint_fast8_t y = r.y;
-	uint_fast16_t sp;
+	uint16_t sp;
 	SET_SP( r.sp );
 
 	#define IS_NEG (nz & 0x8080)
@@ -156,8 +156,6 @@ loop:
 
 	uint8_t const* instr;
 	uint_fast8_t opcode;
-
-	pc &= 0xFFFF;
 
 	if ( (unsigned) GET_SP() >= 0x100 || (unsigned) a >= 0x100 || (unsigned) x >= 0x100 )
 	{
