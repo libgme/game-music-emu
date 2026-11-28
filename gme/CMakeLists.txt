@@ -184,20 +184,9 @@ endif()
 
 if(USE_GME_SPC)
     list(APPEND libgme_SRCS
-                Snes_Spc.cpp
-                Snes_Spc.h
-                Spc_Cpu.cpp
-                Spc_Cpu.h
-                Spc_Dsp.cpp
-                Spc_Dsp.h
                 Spc_Emu.cpp
                 Spc_Emu.h
-                Spc_Filter.cpp
-                Spc_Filter.h
-        )
-    if(GME_SPC_ISOLATED_ECHO_BUFFER)
-        add_definitions(-DSPC_ISOLATED_ECHO_BUFFER)
-    endif()
+    )
 endif()
 
 if(USE_GME_SP2)
@@ -205,18 +194,22 @@ if(USE_GME_SP2)
                 Sp2_Emu.cpp
                 Sp2_Emu.h
         )
-    # SP2 requires SPC components if not already included
-    if(NOT USE_GME_SPC)
-        list(APPEND libgme_SRCS
-                    Snes_Spc.cpp
-                    Snes_Spc.h
-                    Spc_Cpu.cpp
-                    Spc_Cpu.h
-                    Spc_Dsp.cpp
-                    Spc_Dsp.h
-                    Spc_Filter.cpp
-                    Spc_Filter.h
-            )
+endif()
+
+if(USE_GME_SPC OR USE_GME_SP2)
+    list(APPEND libgme_SRCS
+                Snes_Spc.cpp
+                Snes_Spc.h
+                Spc_Cpu.cpp
+                Spc_Cpu.h
+                Spc_Dsp.cpp
+                Spc_Dsp.h
+                Spc_Filter.cpp
+                Spc_Filter.h
+        )
+
+    if(GME_SPC_ISOLATED_ECHO_BUFFER)
+        add_definitions(-DSPC_ISOLATED_ECHO_BUFFER)
     endif()
 endif()
 
