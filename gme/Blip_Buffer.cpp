@@ -148,7 +148,11 @@ void Blip_Buffer::end_frame( blip_time_t t )
 
 void Blip_Buffer::remove_silence( long count )
 {
-	assert( count <= samples_avail() ); // tried to remove more samples than available
+	assert( count <= samples_avail() );
+
+	if (count > samples_avail()) // tried to remove more samples than available
+		count = samples_avail();
+
 	offset_ -= (blip_resampled_time_t) count << BLIP_BUFFER_ACCURACY;
 }
 
