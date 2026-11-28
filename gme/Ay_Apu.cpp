@@ -70,7 +70,7 @@ static byte const modes [8] =
 
 Ay_Apu::Ay_Apu()
 {
-	memset(&oscs, 0, sizeof(osc_t));
+	memset(&oscs, 0, sizeof(oscs));
 	last_time = 0;
 	memset(&regs, 0, sizeof(regs));
 	memset(&noise, 0, sizeof(noise));
