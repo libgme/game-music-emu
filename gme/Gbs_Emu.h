@@ -73,7 +73,7 @@ private:
 	void cpu_jsr( gb_addr_t );
 
 public: private: friend class Gb_Cpu;
-	blip_time_t clock() const { return cpu_time - cpu::remain(); }
+	blip_time_t clock() const { return cpu_time >= cpu::remain() ? cpu_time - cpu::remain() : 0; }
 
 	enum { joypad_addr = 0xFF00 };
 	enum { ram_addr = 0xA000 };
