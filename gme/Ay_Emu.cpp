@@ -222,7 +222,14 @@ blargg_err_t Ay_Emu::start_track_( int track )
 			len = 0x10000 - addr;
 		}
 		check( len );
+
 		byte const* in = get_data( file, blocks, 0 ); blocks += 2;
+		if ( !in )
+		{
+			set_warning( "Missing file data" );
+			break;
+		}
+
 		if ( len > uint32_t (file.end - in) )
 		{
 			set_warning( "Missing file data" );

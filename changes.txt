@@ -3,6 +3,7 @@
 # 0.6.6:
 ## Most importand changes
 * Fixed crashes when playing some AY files that attempts to trigger address writes before its initialisation.
+* Fixed a crash when attempting to play too short AY files.
 * Fixed crashes when playing some GBS files that cause the negative time value.
 * Fixed a crash when playing a VGM file with the PSG clock lower than allowed.
 * Fixed a crash when playing an SPC file where program may request out-of-range sample offset.
