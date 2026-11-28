@@ -83,6 +83,9 @@ inline void Ym_Emu<Emu>::begin_frame( short* p )
 template<class Emu>
 inline int Ym_Emu<Emu>::run_until( int time )
 {
+	if ( !enabled() )
+		return false;
+
 	int count = time - last_time;
 	if ( count > 0 )
 	{
@@ -93,6 +96,7 @@ inline int Ym_Emu<Emu>::run_until( int time )
 		out += count * Emu::out_chan_count;
 		Emu::run( count, p );
 	}
+
 	return true;
 }
 
