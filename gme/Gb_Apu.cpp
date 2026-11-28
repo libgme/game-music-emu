@@ -135,7 +135,7 @@ void Gb_Apu::reset()
 void Gb_Apu::run_until( blip_time_t end_time )
 {
 	require( end_time >= last_time ); // end_time must not be before previous time
-	if ( end_time == last_time )
+	if ( end_time <= last_time )
 		return;
 
 	while ( true )

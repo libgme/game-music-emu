@@ -2,7 +2,8 @@
 
 # 0.6.6:
 ## Most importand changes
-* Fixed crashes when playing some AY files.
+* Fixed crashes when playing some AY files that attempts to trigger address writes before its initialisation.
+* Fixed crashes when playing some GBS files that cause the negative time value.
 
 # 0.6.5:
 ## Most importand changes
