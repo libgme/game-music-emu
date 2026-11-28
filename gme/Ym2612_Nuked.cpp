@@ -36,6 +36,7 @@
 
 
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef uintptr_t       Bitu;
@@ -1818,13 +1819,20 @@ void OPN2_SetMute(ym3438_t *chip, Bit32u mute)
 Ym2612_Nuked_Emu::Ym2612_Nuked_Emu()
 {
 	Ym2612_NukedImpl::OPN2_SetChipType( Ym2612_NukedImpl::ym3438_type_asic );
-	impl = new Ym2612_NukedImpl::ym3438_t;
+	impl = (Ym2612_NukedImpl::ym3438_t*)malloc(sizeof(Ym2612_NukedImpl::ym3438_t));
+
+	if ( !impl )
+		return; // Out of memort!
+
+	prev_sample_rate = 53267;
+	prev_clock_rate = 7670454;
+	reset();
 }
 
 Ym2612_Nuked_Emu::~Ym2612_Nuked_Emu()
 {
 	Ym2612_NukedImpl::ym3438_t *chip_r = reinterpret_cast<Ym2612_NukedImpl::ym3438_t*>(impl);
-	if ( chip_r ) delete chip_r;
+	if ( chip_r ) free(chip_r);
 }
 
 const char *Ym2612_Nuked_Emu::set_rate(double sample_rate, double clock_rate)
