@@ -84,6 +84,7 @@ LOCAL_SRC_FILES := \
 	gme/Spc_Cpu.cpp \
 	gme/Spc_Dsp.cpp \
 	gme/Spc_Emu.cpp \
+	gme/Sp2_Emu.cpp \
 	gme/Spc_Filter.cpp \
 	gme/Vgm_Emu.cpp \
 	gme/Vgm_Emu_Impl.cpp \
