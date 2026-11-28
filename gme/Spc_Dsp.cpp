@@ -195,7 +195,7 @@ void Spc_Dsp::run( int clock_count )
 #ifdef SPC_ISOLATED_ECHO_BUFFER
 	uint8_t* const echo_ram = m.echo_ram;
 #endif
-	uint8_t const* const dir = &ram [REG(dir) * 0x100];
+	// uint8_t const* const dir = &ram [REG(dir) * 0x100];
 	int const slow_gaussian = (REG(pmon) >> 1) | REG(non);
 	int const noise_rate = REG(flg) & 0x1F;
 
@@ -246,9 +246,15 @@ void Spc_Dsp::run( int clock_count )
 		voice_t* v = m.voices;
 		uint8_t* v_regs = m.regs;
 		int vbit = 1;
+
 		do
 		{
-			#define SAMPLE_PTR(i) GET_LE16A( &dir [VREG(v_regs,srcn) * 4 + i * 2] )
+			#define SAMPLE_PTR(i) GET_LE16A( &ram [sample_ptr_off + (i * 2)] )
+
+			uint16_t sample_ptr_off = REG(dir) * 0x100 + (VREG(v_regs,srcn) * 4);
+
+			if ( sample_ptr_off >= 0xFFFD )
+				sample_ptr_off -= 0xFFFD; // Don't go out of range!
 
 			int brr_header = ram [v->brr_addr];
 			int kon_delay = v->kon_delay;
