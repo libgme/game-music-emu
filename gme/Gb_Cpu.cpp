@@ -128,8 +128,22 @@ loop:
 	check( (unsigned long) sp < 0x10000 );
 	check( (flags & ~0xF0) == 0 );
 
-	uint8_t const* instr = s.code_map [pc >> page_shift];
+	uint8_t const* instr;
 	unsigned op;
+
+	if ( (unsigned long) pc >= 0x10000 || (unsigned long) sp > 0x10000 || (flags & ~0xF0) != 0)
+	{
+		pc = 0; // Out of range value
+		sp = 0; // Out of range value
+		flags = 0; // Prohibited value
+		s.remain = 0;
+		goto stop;
+	}
+
+	instr = s.code_map [pc >> page_shift];
+
+	if ( (flags & ~0xF0) != 0 )
+		goto stop; // Prohibited value
 
 	// TODO: eliminate this special case
 	#if BLARGG_NONPORTABLE
