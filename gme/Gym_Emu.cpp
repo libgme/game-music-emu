@@ -255,11 +255,17 @@ void Gym_Emu::run_dac( int dac_count )
 	int next_dac_count = 0;
 	const byte* p = this->pos;
 	int cmd;
-	while ( (cmd = *p++) != 0 )
+
+	while ( p < data_end && (cmd = *p++) != 0 )
 	{
+		if ( p >= data_end )
+			break; // End of stream
+
 		int data = *p++;
-		if ( cmd <= 2 )
+
+		if ( cmd <= 2 && p + 1 < data_end)
 			++p;
+
 		if ( cmd == 1 && data == 0x2A )
 			next_dac_count++;
 	}
@@ -267,6 +273,7 @@ void Gym_Emu::run_dac( int dac_count )
 	// detect beginning and end of sample
 	int rate_count = dac_count;
 	int start = 0;
+
 	if ( !prev_dac_count && next_dac_count && dac_count < next_dac_count )
 	{
 		rate_count = next_dac_count;
@@ -306,12 +313,22 @@ void Gym_Emu::parse_frame()
 		loop_begin = pos; // find loop on first time through sequence
 
 	int cmd;
-	while ( (cmd = *pos++) != 0 )
+
+	while ( pos < data_end && (cmd = *pos++) != 0 )
 	{
+		if ( pos >= data_end )
+			break; // Command was received, but data is out of range!
+
 		int data = *pos++;
-		if ( cmd == 1 )
+		int data2;
+
+		switch( cmd )
 		{
-			int data2 = *pos++;
+		case 1:
+			if (pos >= data_end )
+				break; // End of stream!
+
+			data2 = *pos++;
 			if ( data != 0x2A )
 			{
 				if ( data == 0x2B )
@@ -324,21 +341,25 @@ void Gym_Emu::parse_frame()
 				dac_buf [dac_count] = data2;
 				dac_count += dac_enabled;
 			}
-		}
-		else if ( cmd == 2 )
-		{
+			break;
+
+		case 2:
+			if (pos >= data_end )
+				break; // End of stream!
+
 			fm.write1( data, *pos++ );
-		}
-		else if ( cmd == 3 )
-		{
+			break;
+
+		case 3:
 			apu.write_data( 0, data );
-		}
-		else
-		{
+			break;
+
+		default:
 			// to do: many GYM streams are full of errors, and error count should
 			// reflect cases where music is really having problems
 			//log_error();
 			--pos; // put data back
+			break;
 		}
 	}
 
@@ -357,6 +378,7 @@ void Gym_Emu::parse_frame()
 	// dac
 	if ( dac_count && !dac_muted )
 		run_dac( dac_count );
+
 	prev_dac_count = dac_count;
 }
 
