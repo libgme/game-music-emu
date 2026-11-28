@@ -10,6 +10,7 @@
 * Added bound check for VGM commands to avoid reading anything after end of the stream.
 * Fixed a crash on attempt to mute NSF voices indexes more than 16.
 * Added support for SP2 format contributed by @gnaghi (https://github.com/libgme/game-music-emu/pull/152).
+* Implemented the Famicom Disk System bank switching and RAM area support, contributed by @drfiemost (https://github.com/libgme/game-music-emu/pull/134).
 
 # 0.6.5:
 ## Most importand changes
