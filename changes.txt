@@ -2,7 +2,7 @@
 
 # 0.6.6:
 ## Most importand changes
-* <wip>
+* Fixed crashes when playing some AY files.
 
 # 0.6.5:
 ## Most importand changes
