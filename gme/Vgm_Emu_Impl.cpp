@@ -363,7 +363,8 @@ blip_time_t Vgm_Emu_Impl::run_commands( vgm_time_t end_time )
 			switch ( cmd & 0xF0 )
 			{
 				case cmd_pcm_delay:
-					write_pcm( vgm_time, *pcm_pos++ );
+					if (pcm_pos && pcm_pos < data_end)
+						write_pcm( vgm_time, *pcm_pos++ );
 					vgm_time += cmd & 0x0F;
 					break;
 
