@@ -8,9 +8,10 @@ GBS       Nintendo Game Boy
 GYM       Sega Genesis/Mega Drive
 HES       NEC TurboGrafx-16/PC Engine
 KSS       MSX Home Computer/other Z80 systems (doesn't support FM sound)
-NSF/NSFE  Nintendo NES/Famicom (with VRC 6, Namco 106, and FME-7 sound)
+NSF/NSFE  Nintendo NES/Famicom (with VRC 6, VCR 7, MMC-5, Namco 106, FDS, and FME-7 sound)
 SAP       Atari systems using POKEY sound chip
 SPC       Super Nintendo/Super Famicom
+SP2       Packed Super Nintendo/Super Famicom
 VGM/VGZ   Sega Master System/Mark III, Sega Genesis/Mega Drive,BBC Micro
 
 Features:
@@ -175,6 +176,9 @@ gme/
   Spc_Dsp.h
   Fir_Resampler.cpp
   Fir_Resampler.h
+
+  Sp2_Emu.cpp         Packed Super Nintendo SPC emulator
+  Sp2_Emu.h
 
   Sap_Emu.h           Atari SAP emulator
   Sap_Emu.cpp

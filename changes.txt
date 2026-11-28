@@ -12,6 +12,7 @@
 * Added support for SP2 format contributed by @gnaghi (https://github.com/libgme/game-music-emu/pull/152).
 * Implemented the Famicom Disk System bank switching and RAM area support, contributed by @drfiemost (https://github.com/libgme/game-music-emu/pull/134).
 * Improved the work of the KSS support contributed by @drfiemost (https://github.com/libgme/game-music-emu/pull/143).
+* Added conversion of UCS-2 metadata strings into UTF-8 format, contributed by @drfiemost (https://github.com/libgme/game-music-emu/pull/145).
 
 # 0.6.5:
 ## Most importand changes
