@@ -6,6 +6,7 @@
 * Fixed crashes when playing some GBS files that cause the negative time value.
 * Fixed a crash when playing a VGM file with the PSG clock lower than allowed.
 * Fixed a crash when playing an SPC file where program may request out-of-range sample offset.
+* Added bound check for VGM commands to avoid reading anything after end of the stream.
 
 # 0.6.5:
 ## Most importand changes

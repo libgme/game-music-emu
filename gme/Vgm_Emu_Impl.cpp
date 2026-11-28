@@ -131,8 +131,6 @@ blip_time_t Vgm_Emu_Impl::run_commands( vgm_time_t end_time )
 
 	while ( vgm_time < end_time && pos < data_end )
 	{
-		// TODO: be sure there are enough bytes left in stream for particular command
-		// so we don't read past end
 		switch ( *pos++ )
 		{
 		case cmd_end:
@@ -148,43 +146,106 @@ blip_time_t Vgm_Emu_Impl::run_commands( vgm_time_t end_time )
 			break;
 
 		case cmd_gg_stereo:
+			if ( pos >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_gg_stereo: Unexpected end of stream" );
+				break;
+			}
+
 			psg[0].write_ggstereo( to_blip_time( vgm_time ), *pos++ );
 			break;
 
 		case cmd_psg:
+			if ( pos >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_psg: Unexpected end of stream" );
+				break;
+			}
+
 			psg[0].write_data( to_blip_time( vgm_time ), *pos++ );
 			break;
 
 		case cmd_gg_stereo_2:
+			if ( pos >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_gg_stereo_2: Unexpected end of stream" );
+				break;
+			}
+
 			psg[1].write_ggstereo( to_blip_time( vgm_time ), *pos++ );
 			break;
 
 		case cmd_psg_2:
+			if ( pos >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_psg_2: Unexpected end of stream" );
+				break;
+			}
+
 			psg[1].write_data( to_blip_time( vgm_time ), *pos++ );
 			break;
 
 		case cmd_delay:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_delay: Unexpected end of stream" );
+				break;
+			}
+
 			vgm_time += pos [1] * 0x100L + pos [0];
 			pos += 2;
 			break;
 
 		case cmd_byte_delay:
+			if ( pos >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_byte_delay: Unexpected end of stream" );
+				break;
+			}
+
 			vgm_time += *pos++;
 			break;
 
 		case cmd_ym2413:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_ym2413: Unexpected end of stream" );
+				break;
+			}
+
 			if ( ym2413[0].run_until( to_fm_time( vgm_time ) ) )
 				ym2413[0].write( pos [0], pos [1] );
 			pos += 2;
 			break;
 
 		case cmd_ym2413_2:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_ym2413_2: Unexpected end of stream" );
+				break;
+			}
+
 			if ( ym2413[1].run_until( to_fm_time( vgm_time ) ) )
 				ym2413[1].write( pos [0], pos [1] );
 			pos += 2;
 			break;
 
 		case cmd_ym2612_port0:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_ym2612_port0: Unexpected end of stream" );
+				break;
+			}
+
 			if ( pos [0] == ym2612_dac_port )
 			{
 				write_pcm( vgm_time, pos [1] );
@@ -202,12 +263,26 @@ blip_time_t Vgm_Emu_Impl::run_commands( vgm_time_t end_time )
 			break;
 
 		case cmd_ym2612_port1:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_ym2612_port1: Unexpected end of stream" );
+				break;
+			}
+
 			if ( ym2612[0].run_until( to_fm_time( vgm_time ) ) )
 				ym2612[0].write1( pos [0], pos [1] );
 			pos += 2;
 			break;
 
 		case cmd_ym2612_2_port0:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_ym2612_2_port0: Unexpected end of stream" );
+				break;
+			}
+
 			if ( pos [0] == ym2612_dac_port )
 			{
 				write_pcm( vgm_time, pos [1] );
@@ -225,25 +300,57 @@ blip_time_t Vgm_Emu_Impl::run_commands( vgm_time_t end_time )
 			break;
 
 		case cmd_ym2612_2_port1:
+			if ( pos + 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_ym2612_2_port1: Unexpected end of stream" );
+				break;
+			}
+
 			if ( ym2612[1].run_until( to_fm_time( vgm_time ) ) )
 				ym2612[1].write1( pos [0], pos [1] );
 			pos += 2;
 			break;
 
 		case cmd_data_block: {
+			if ( pos + 5 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_data_block: Unexpected end of stream" );
+				break;
+			}
+
 			check( *pos == cmd_end );
 			int type = pos [1];
 			long size = get_le32( pos + 2 );
 			pos += 6;
+
+			if ( pos + size - 1 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_data_block: Unexpected end of stream" );
+				break;
+			}
+
 			if ( type == pcm_block_type )
 				pcm_data = pos;
+
 			pos += size;
 			break;
 		}
 
 		case cmd_pcm_seek:
-			pcm_pos = pcm_data + pos [3] * 0x1000000L + pos [2] * 0x10000L +
-					pos [1] * 0x100L + pos [0];
+			if ( pos + 3 >= data_end )
+			{
+				set_track_ended();
+				set_warning( "cmd_pcm_seek: Unexpected end of stream" );
+				break;
+			}
+
+			pcm_pos = pcm_data + pos [3] * 0x1000000L +
+								 pos [2] * 0x10000L +
+								 pos [1] * 0x100L +
+								 pos [0];
 			pos += 4;
 			break;
 
