@@ -339,7 +339,7 @@ blargg_err_t Vgm_Emu::load_mem_( byte const* new_data, long new_size )
 
 	// psg rate
 	psg_rate = get_le32( h.psg_rate );
-	if ( !psg_rate )
+	if ( psg_rate < 3579545 )
 		psg_rate = 3579545;
 	else if ( psg_rate > 100000000 )
 		psg_rate = 100000000 ;
