@@ -154,8 +154,18 @@ loop:
 	check( (unsigned) a < 0x100 );
 	check( (unsigned) x < 0x100 );
 
-	uint8_t const* instr = s.code_map [pc >> page_shift];
+	uint8_t const* instr;
 	uint_fast8_t opcode;
+
+	pc &= 0xFFFF;
+
+	if ( (unsigned) GET_SP() >= 0x100 || (unsigned) a >= 0x100 || (unsigned) x >= 0x100 )
+	{
+		illegal_encountered = 1;
+		goto out_of_time;
+	}
+
+	instr = s.code_map [pc >> page_shift];
 
 	// TODO: eliminate this special case
 	#if BLARGG_NONPORTABLE
