@@ -100,9 +100,9 @@ bool Hes_Cpu::run( hes_time_t end_time )
 
 	// registers
 	uint16_t pc = r.pc;
-	uint_fast8_t a = r.a;
-	uint_fast8_t x = r.x;
-	uint_fast8_t y = r.y;
+	uint8_t a = r.a;
+	uint8_t x = r.x;
+	uint8_t y = r.y;
 	uint16_t sp;
 	SET_SP( r.sp );
 
@@ -151,13 +151,11 @@ loop:
 	#endif
 
 	check( (unsigned) GET_SP() < 0x100 );
-	check( (unsigned) a < 0x100 );
-	check( (unsigned) x < 0x100 );
 
 	uint8_t const* instr;
 	uint_fast8_t opcode;
 
-	if ( (unsigned) GET_SP() >= 0x100 || (unsigned) a >= 0x100 || (unsigned) x >= 0x100 )
+	if ( (unsigned) GET_SP() >= 0x100 )
 	{
 		illegal_encountered = 1;
 		goto out_of_time;

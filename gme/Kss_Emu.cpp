@@ -20,7 +20,7 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA */
 #include "blargg_source.h"
 
 static long const clock_rate = 3579545;
-static int const osc_count = Ay_Apu::osc_count + Scc_Apu::osc_count;
+// static int const osc_count = Ay_Apu::osc_count + Scc_Apu::osc_count;
 
 using std::min;
 using std::max;
