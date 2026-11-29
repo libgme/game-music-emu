@@ -20,3 +20,7 @@ test/newm/*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Release packages
+*.zip
+*.tar.gz
